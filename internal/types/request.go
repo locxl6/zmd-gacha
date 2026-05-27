@@ -60,3 +60,8 @@ type PoolConfigUpdateReq struct {
 	LimitRateWhenS       float64 `json:"limit_rate_when_s"`
 	MaxLimitedCharacters int     `json:"max_limited_characters"`
 }
+
+type UserLogoutReq struct {
+	UID          uint   `json:"uid"`
+	RefreshToken string `json:"refresh_token"`
+}

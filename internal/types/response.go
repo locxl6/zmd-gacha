@@ -145,6 +145,11 @@ type GachaPoolRsp struct {
 	IsActive            bool                    `json:"is_active"`
 }
 
+type UserLogoutRsp struct {
+	Code    int    `json:"code,omitempty"`
+	Message string `json:"message"`
+}
+
 func NewCharsGetRsp(uid uint, characters []models.UserCharacter, code int, message string) CharsGetRsp {
 	items := make([]UserCharacterRsp, 0, len(characters))
 	for _, character := range characters {

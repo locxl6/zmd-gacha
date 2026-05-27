@@ -15,7 +15,7 @@ func RegisterRoutes(e *echo.Echo, authHandler *handler.AuthHandler, userHandler 
 	api.POST("/register", authHandler.Register)
 	api.POST("/login", authHandler.Login)
 	api.POST("/refresh", authHandler.Refresh)
-
+	api.DELETE("/user", authHandler.Logout)
 	// 普通登录用户可访问
 	auth := api.Group("/auth")
 	auth.Use(authMiddleware.Jwt)

@@ -128,3 +128,27 @@ func (h *AuthHandler) Refresh(c echo.Context) error {
 		RefreshToken: newRefreshToken,
 	})
 }
+
+func (h *AuthHandler) Logout(c echo.Context) error {
+	var req types.UserLogoutReq
+	if err := c.Bind(&req); err != nil {
+		return c.JSON(http.StatusBadRequest, types.UserLogoutRsp{
+			Code:    http.StatusBadRequest,
+			Message: "不合法请求",
+		})
+	} else if req.UID == 0 {
+		return c.JSON(http.StatusBadRequest, types.UserLogoutRsp{
+			Code:    http.StatusBadRequest,
+			Message: "UID不能为空",
+		})
+	}
+
+	if err := h.Service.Logout(req.UID, req.RefreshToken); err != nil {
+		return err
+	}
+
+	return c.JSON(http.StatusOK, types.UserLogoutRsp{
+		Code:    http.StatusOK,
+		Message: "注销成功",
+	})
+}
